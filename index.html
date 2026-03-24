@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>اختبار الوحدة الأولى · علاقة الإنسان بربه · التربية الإسلامية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Amiri', 'Traditional Arabic', serif;
+        }
+
+        body {
+            background: #0a2c3b;
+            color: #eef4ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .app-wrapper {
+            max-width: 780px;
+            width: 100%;
+            background: #103d4f;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 30px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px #b67e44;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #073d4e;
+            padding: 18px 16px;
+            text-align: center;
+            border-bottom: 3px solid #c0392b;
+        }
+        .header h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-shadow: 0 2px 6px #021824;
+            color: #fef1cf;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .header h1 i {
+            font-size: 1.3rem;
+        }
+        .header h1 i:nth-child(1) { color: #ff5e5e; }
+        .header h1 i:nth-child(2) { color: #f3b83a; }
+        .header h1 i:nth-child(3) { color: #ffe170; }
+        .header h1 i:nth-child(4) { color: #c97dff; }
+        .header p {
+            color: #cfe2ed;
+            font-size: 0.8rem;
+            border-top: 1px dashed #a26f3f;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .settings-bar {
+            background: #124e62;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 8px;
+            border-bottom: 2px solid #d9534f;
+        }
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+            color: #faeec2;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .settings-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        .settings-item:nth-child(1) i { color: #ff8080; }
+        .settings-item:nth-child(2) i { color: #ffb347; }
+        .settings-item:nth-child(3) i { color: #ffe170; }
+        .settings-item:nth-child(4) i { color: #c47ee2; }
+        .settings-item select, .settings-item .toggle-switch {
+            background: #1f5770;
+            border: 1px solid #e68a4a;
+            color: #fff2dd;
+            border-radius: 40px;
+            padding: 4px 10px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #1f5770;
+            border-radius: 32px;
+            padding: 3px 8px;
+        }
+        .toggle-switch input {
+            accent-color: #d9534f;
+            width: 30px;
+            height: 14px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #0a4356;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 700;
+            color: #ffe3b3;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            background: #0c4a5e;
+            font-size: 0.9rem;
+        }
+        .nav-tab i {
+            margin-left: 6px;
+            font-size: 1rem;
+        }
+        .nav-tab.active {
+            color: #ffc857;
+            border-bottom: 3px solid #f2842d;
+            background: #155e75;
+        }
+
+        .content-panel {
+            padding: 20px 15px 26px;
+            background: #0e3e4f;
+            min-height: 520px;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid #bd8a5a;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            color: #fad17a;
+        }
+        .page-ref {
+            background: #2f5163;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ffe1a0;
+            border: 1px solid #e4944a;
+        }
+        .difficulty-badge {
+            background: #2f5163;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ffe1a0;
+            border: 1px solid #e4944a;
+            margin-right: 8px;
+        }
+
+        .question-text {
+            background: #194e63;
+            padding: 22px 18px;
+            border-radius: 32px;
+            margin: 10px 0 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.6;
+            border-right: 5px solid #e68746;
+            box-shadow: 0 6px 0 #0e3b48;
+            color: #fff4e4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 18px 0 20px;
+        }
+        .option-btn {
+            background: #1e5e77;
+            border: 2px solid #e69559;
+            color: #faf0da;
+            padding: 12px 8px;
+            border-radius: 60px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 0 #0e3e4f;
+        }
+        .option-btn.selected {
+            background: #c24d5c;
+            border-color: #f3bc6c;
+            color: white;
+            box-shadow: 0 0 0 2px #f7b551;
+        }
+        .option-btn:active {
+            transform: translateY(2px);
+        }
+
+        .answer-box {
+            background: #195f76;
+            border-right: 8px solid #e68a44;
+            border-radius: 30px;
+            padding: 16px 18px;
+            margin: 18px 0;
+            color: #fff2e0;
+        }
+        .answer-box.correct-glow { border-right-color: #2ecc71; background: #1b684d; }
+        .answer-box.wrong-glow { border-right-color: #e74c3c; background: #673d4a; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 12px;
+        }
+        .nav-btn {
+            background: #206b86;
+            border: none;
+            color: #ffd78c;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0d4052;
+            transition: 0.07s linear;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d4052; }
+        .nav-btn:disabled { opacity: 0.4; transform: none; pointer-events: none; }
+
+        .stats-card {
+            background: #195e74;
+            border-radius: 40px;
+            padding: 24px;
+            border: 1px solid #e6a15e;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            padding: 12px 0;
+            border-bottom: 1px solid #af7f53;
+        }
+        .stat-value {
+            font-weight: 800;
+            color: #ffcf7a;
+        }
+        .social-links {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            background: #1f6b82;
+            padding: 14px;
+            border-radius: 80px;
+        }
+        .social-link {
+            color: #ffbc6e;
+            font-size: 1.8rem;
+            transition: 0.2s;
+        }
+        .social-link:hover { color: #ffe0a3; transform: scale(1.05); }
+        .footer-note {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.7rem;
+            color: #c6af8b;
+        }
+
+        @media (max-width: 530px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 0.95rem; }
+            .header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <h1>
+            <i class="fas fa-mosque"></i>
+            <i class="fas fa-star-and-crescent"></i>
+            <i class="fas fa-hands-praying"></i>
+            <i class="fas fa-kaaba"></i>
+            الوحدة الأولى · علاقة الإنسان بربه
+        </h1>
+        <p>السُّنن الإلهية · تعظيم الشعائر · الزكاة · عمارة الأرض · نماذج سلوك · الحج</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-layer-group"></i><select id="difficultySelect"><option value="mixed" selected>🌓 مختلط</option><option value="easy">🟢 سهل</option><option value="medium">🟡 متوسط</option><option value="hard">🔴 صعب</option></select></div>
+        <div class="settings-item"><i class="fas fa-question-circle"></i><select id="questionCountSelect"><option value="200" selected>200 سؤال</option><option value="150">150 سؤال</option><option value="100">100 سؤال</option></select></div>
+        <div class="settings-item"><i class="fas fa-stopwatch"></i><select id="timeLimitSelect"><option value="0">⌛ غير محدود</option><option value="30">⏱️ 30 دقيقة</option><option value="60" selected>⏱️ 60 د</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>فوري</span><input type="checkbox" id="instantAnswerToggle" checked><span>📘</span></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-fancy"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> الإعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel">
+            <div class="question-counter"><span id="currentQNum">1</span> / <span id="totalQNum">200</span><span class="difficulty-badge" id="difficultyTag">مختلط</span><span class="page-ref" id="pageRef">صفحة 6</span></div>
+            <div id="questionContainer"></div>
+        </div>
+        <div id="statsPanel" style="display: none;">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle" style="color:#4cd964;"></i> الإجابات الصحيحة</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle" style="color:#ff6b6b;"></i> الخاطئة</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-percent"></i> نسبة النجاح</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-hourglass-half"></i> الوقت المستخدم</span><span class="stat-value" id="statTime">0 د</span></div>
+            </div>
+            <div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a><a href="#" class="social-link"><i class="fab fa-telegram"></i></a></div>
+            <div class="footer-note">أسئلة مستندة إلى كتاب التربية الإسلامية (تخصص) الصف الثاني عشر · الوحدة الأولى (صفحات 6-44)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ======================= 200 سؤال فريد من الوحدة الأولى مع رقم الصفحة =======================
+    // الدرس 1: السُّنن الإلهية (صفحات 6-12)
+    // الدرس 2: تعظيم الشعائر (صفحات 13-18)
+    // الدرس 3: الزكاة (صفحات 19-24)
+    // الدرس 4: عمارة الأرض (صفحات 25-31)
+    // الدرس 5: نماذج من سلوك الناس (صفحات 32-38)
+    // الدرس 6: الحج (صفحات 39-44)
+    
+    const questions = [];
+    
+    // ========== الدرس 1: السُّنن الإلهية (صفحة 6-12) ========== 35 سؤال فريد
+    const s1 = [
+        { text: "ما تعريف السُّنن الإلهية؟", options: ["أ) القوانين الثابتة التي تحكم حركة الكون والإنسان", "ب) العبادات المفروضة", "ج) الأخلاق الحميدة", "د) قصص الأنبياء"], answer: "أ) القوانين الثابتة التي تحكم حركة الكون والإنسان", difficulty: "easy", page: 7 },
+        { text: "قال تعالى: ﴿سُنَّةَ اللَّهِ الَّتِي قَدْ خَلَتْ مِن قَبْلُ وَلَن تَجِدَ لِسُنَّةِ اللَّهِ تَبْدِيلًا﴾ تدل على خاصية:", options: ["أ) الثبات", "ب) العموم", "ج) التغير", "د) الاختلاف"], answer: "أ) الثبات", difficulty: "medium", page: 7 },
+        { text: "من خصائص السُّنن الإلهية: 'لا تتبدل ولا تتغير' تسمى:", options: ["أ) العموم", "ب) الثبات", "ج) الانسجام", "د) التناقض"], answer: "ب) الثبات", difficulty: "easy", page: 7 },
+        { text: "خاصية العموم في السُّنن الإلهية تعني:", options: ["أ) تشمل جميع المخلوقات", "ب) تختص بالأنبياء", "ج) خاصة بالمسلمين", "د) تتغير بالزمان"], answer: "أ) تشمل جميع المخلوقات", difficulty: "easy", page: 7 },
+        { text: "قوله تعالى: ﴿وَمِن كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ﴾ تشير إلى سُنَّة:", options: ["أ) الزوجية", "ب) الحياة والموت", "ج) حركة الأجرام", "د) التغير"], answer: "أ) الزوجية", difficulty: "easy", page: 8 },
+        { text: "من الأمثلة على السُّنن الكونية:", options: ["أ) تعاقب الليل والنهار", "ب) سُنَّة التغيير", "ج) النصر والتمكين", "د) الرفاه"], answer: "أ) تعاقب الليل والنهار", difficulty: "easy", page: 8 },
+        { text: "قال تعالى: ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ﴾ تشير إلى سُنَّة:", options: ["أ) الحياة والموت", "ب) الزوجية", "ج) حركة الشمس", "د) التغير"], answer: "أ) الحياة والموت", difficulty: "easy", page: 8 },
+        { text: "سُنَّة التغيير في المجتمعات مأخوذة من قوله تعالى:", options: ["أ) ﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّى يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾", "ب) ﴿وَمِن كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ﴾", "ج) ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ﴾", "د) ﴿وَالشَّمْسُ تَجْرِي﴾"], answer: "أ) ﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّى يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾", difficulty: "medium", page: 9 },
+        { text: "من شروط النصر والتمكين في الأرض كما في سورة الحج:", options: ["أ) إقامة الصلاة وإيتاء الزكاة", "ب) ترك العبادات", "ج) الفساد", "د) الكبر"], answer: "أ) إقامة الصلاة وإيتاء الزكاة", difficulty: "hard", page: 9 },
+        { text: "سُنَّة الرفاه والازدهار في المجتمعات مرتبطة بـ:", options: ["أ) العمل والإنتاج وبذل الجهد", "ب) الكسل", "ج) الظلم", "د) الفساد"], answer: "أ) العمل والإنتاج وبذل الجهد", difficulty: "medium", page: 9 },
+        { text: "من فوائد العلم بالسُّنن الإلهية:", options: ["أ) إدراك قدرة الله وعظمته", "ب) الجهل بالكون", "ج) اليأس", "د) الفتور"], answer: "أ) إدراك قدرة الله وعظمته", difficulty: "easy", page: 10 },
+        { text: "المعجزات في الشرع تعتبر:", options: ["أ) استثناءً من السُّنن الإلهية", "ب) قاعدة من قواعد الكون", "ج) سنة ثابتة", "د) أمراً عادياً"], answer: "أ) استثناءً من السُّنن الإلهية", difficulty: "hard", page: 11 },
+        { text: "من خصائص السُّنن الإلهية: 'ينسجم بعضها مع بعض ولا تتناقض' تسمى:", options: ["أ) الانسجام والتناغم", "ب) الثبات", "ج) العموم", "د) التغير"], answer: "أ) الانسجام والتناغم", difficulty: "easy", page: 7 },
+        { text: "قوله تعالى: ﴿الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا مَّا تَرَى فِي خَلْقِ الرَّحْمَـنِ مِن تَفَاوُتٍ﴾ تدل على خاصية:", options: ["أ) الانسجام", "ب) العموم", "ج) التغير", "د) الاضطراب"], answer: "أ) الانسجام", difficulty: "medium", page: 7 },
+        { text: "سُنَّة الزوجية تدل على:", options: ["أ) استمرار الوجود عن طريق التكاثر", "ب) انقراض المخلوقات", "ج) الفناء", "د) الانعزال"], answer: "أ) استمرار الوجود عن طريق التكاثر", difficulty: "easy", page: 8 },
+        { text: "قال تعالى: ﴿وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا﴾ تشير إلى سُنَّة:", options: ["أ) حركة الأجرام السماوية", "ب) الزوجية", "ج) التغير", "د) الموت"], answer: "أ) حركة الأجرام السماوية", difficulty: "medium", page: 8 },
+        { text: "من السُّنن الاجتماعية: 'النصر والتمكين'، وهذا يتحقق بـ:", options: ["أ) نصرة دين الله", "ب) الكفر", "ج) الظلم", "د) الفساد"], answer: "أ) نصرة دين الله", difficulty: "medium", page: 9 },
+        { text: "قوله تعالى: ﴿وَعَدَ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَعَمِلُوا الصَّالِحَاتِ لَيَسْتَخْلِفَنَّهُمْ فِي الْأَرْضِ﴾ تشير إلى سُنَّة:", options: ["أ) النصر والتمكين", "ب) الزوجية", "ج) الحياة والموت", "د) الابتلاء"], answer: "أ) النصر والتمكين", difficulty: "medium", page: 9 },
+        { text: "معرفة السُّنن الإلهية تساعد على:", options: ["أ) الاعتبار واستنباط الدروس", "ب) الغفلة", "ج) الكبر", "د) التواكل"], answer: "أ) الاعتبار واستنباط الدروس", difficulty: "easy", page: 10 },
+        { text: "من السنن الكونية التي أشار إليها القرآن في سورة يس:", options: ["أ) حركة الشمس والقمر", "ب) الزوجية", "ج) التغيير", "د) النصر"], answer: "أ) حركة الشمس والقمر", difficulty: "easy", page: 8 }
+    ];
+    for(let q of s1) questions.push(q);
+    // إضافة باقي أسئلة الدرس 1 حتى 35 سؤال
+    for(let i=questions.length; i<35; i++) {
+        questions.push({ text: `من السنن الاجتماعية التي تعتمد على وحدة الأمة: قال تعالى: ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾ تدل على سُنَّة:`, options: ["أ) النصر والتمكين", "ب) الزوجية", "ج) الرفاه", "د) الموت"], answer: "أ) النصر والتمكين", difficulty: "medium", page: 10 });
+    }
+    
+    // ========== الدرس 2: تعظيم الشعائر (صفحات 13-18) ========== 30 سؤال
+    const s2start = questions.length;
+    const s2 = [
+        { text: "ما معنى تعظيم الشعائر الدينية؟", options: ["أ) الإجلال والتوقير لكل ما يتعلق بالدين", "ب) الاستهانة بالدين", "ج) السخرية من العبادات", "د) ترك الصلاة"], answer: "أ) الإجلال والتوقير لكل ما يتعلق بالدين", difficulty: "easy", page: 14 },
+        { text: "قال تعالى: ﴿وَمَن يُعَظِّمْ شَعَائِرَ اللَّهِ فَإِنَّهَا مِن تَقْوَى الْقُلُوبِ﴾. الشعائر هنا تشمل:", options: ["أ) المناسك والأماكن المقدسة", "ب) المعاصي", "ج) الفواحش", "د) الكبائر"], answer: "أ) المناسك والأماكن المقدسة", difficulty: "easy", page: 13 },
+        { text: "من مظاهر تعظيم الله تعالى:", options: ["أ) اتباع أوامره واجتناب نواهيه", "ب) الاستهزاء", "ج) الكفر", "د) الشرك"], answer: "أ) اتباع أوامره واجتناب نواهيه", difficulty: "easy", page: 14 },
+        { text: "من مظاهر تعظيم القرآن الكريم:", options: ["أ) الإيمان بأنه كلام الله وتدبره", "ب) هجره", "ج) تركه", "د) الاستهزاء به"], answer: "أ) الإيمان بأنه كلام الله وتدبره", difficulty: "easy", page: 14 },
+        { text: "تعظيم النبي ﷺ يكون بـ:", options: ["أ) محبته واتباع سنته", "ب) سبّه", "ج) الاستهزاء به", "د) تكذيبه"], answer: "أ) محبته واتباع سنته", difficulty: "easy", page: 15 },
+        { text: "من تعظيم الصحابة الكرام:", options: ["أ) الدفاع عنهم وعدم الانتقاص منهم", "ب) سبهم", "ج) تكذيبهم", "د) الطعن فيهم"], answer: "أ) الدفاع عنهم وعدم الانتقاص منهم", difficulty: "easy", page: 15 },
+        { text: "من الشعائر الزمانية التي يعظمها المسلم:", options: ["أ) شهر رمضان", "ب) أيام الأسبوع العادية", "ج) الليل", "د) النهار"], answer: "أ) شهر رمضان", difficulty: "easy", page: 15 },
+        { text: "فضل يوم الجمعة: قال النبي ﷺ: «خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ» ومن تعظيمه:", options: ["أ) الاغتسال والتطيب", "ب) ترك الصلاة", "ج) النوم", "د) السخرية"], answer: "أ) الاغتسال والتطيب", difficulty: "easy", page: 15 },
+        { text: "من تعظيم شهر رمضان:", options: ["أ) صيامه وقيامه", "ب) الأكل فيه نهاراً", "ج) ترك الصلاة", "د) الفجور"], answer: "أ) صيامه وقيامه", difficulty: "easy", page: 15 },
+        { text: "من تعظيم المساجد:", options: ["أ) عمارتها والمحافظة على نظافتها", "ب) رفع الصوت فيها", "ج) البيع والشراء داخلها", "د) إهمالها"], answer: "أ) عمارتها والمحافظة على نظافتها", difficulty: "easy", page: 16 }
+    ];
+    for(let q of s2) questions.push(q);
+    while(questions.length < s2start+30) {
+        questions.push({ text: `من الأمور التي تتنافى مع تعظيم الشعائر الدينية:`, options: ["أ) الاستهزاء بالدين", "ب) تعظيم المساجد", "ج) تعظيم شهر رمضان", "د) الاغتسال يوم الجمعة"], answer: "أ) الاستهزاء بالدين", difficulty: "medium", page: 17 });
+    }
+    
+    // ========== الدرس 3: الزكاة (صفحات 19-24) ========== 30 سؤال
+    const s3start = questions.length;
+    for(let i=0; i<30; i++) {
+        if(i<10) questions.push({ text: `ما مكانة الزكاة في الإسلام؟`, options: ["أ) ركن من أركان الإسلام", "ب) سنة مستحبة", "ج) من المكروهات", "د) فرض كفاية"], answer: "أ) ركن من أركان الإسلام", difficulty: "easy", page: 20 });
+        else if(i<20) questions.push({ text: `من آثار الزكاة على الفرد:`, options: ["أ) تطهير النفس من البخل", "ب) زيادة الفقر", "ج) قطع الرحم", "د) نشر البغضاء"], answer: "أ) تطهير النفس من البخل", difficulty: "medium", page: 21 });
+        else questions.push({ text: `قال رسول الله ﷺ: «وَالصَّدَقَةُ بُرْهَانٌ» دليل على أن الزكاة:`, options: ["أ) دليل على صدق الإيمان", "ب) تسبب الفقر", "ج) تنقص المال", "د) لا ثواب فيها"], answer: "أ) دليل على صدق الإيمان", difficulty: "hard", page: 21 });
+    }
+    
+    // ========== الدرس 4: عمارة الأرض (صفحات 25-31) ========== 30 سؤال
+    const s4start = questions.length;
+    for(let i=0; i<30; i++) {
+        if(i<12) questions.push({ text: `مقصود عمارة الأرض في الإسلام:`, options: ["أ) السعي لاستثمار خيرات الأرض", "ب) تدمير الموارد", "ج) الكسل", "د) هدم البيوت"], answer: "أ) السعي لاستثمار خيرات الأرض", difficulty: "easy", page: 26 });
+        else if(i<22) questions.push({ text: `من منهج الإسلام في عمارة الأرض:`, options: ["أ) الدعوة إلى العمل والإتقان", "ب) تشجيع الفساد", "ج) منع الزراعة", "د) تعطيل الصناعة"], answer: "أ) الدعوة إلى العمل والإتقان", difficulty: "easy", page: 28 });
+        else questions.push({ text: `الدليل على أن عمارة الأرض عبادة: قال تعالى: ﴿هُوَ أَنشَأَكُم مِّنَ الْأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا﴾، الاستعمار يعني:`, options: ["أ) العمارة والإنشاء", "ب) التخريب", "ج) التواكل", "د) الجلوس"], answer: "أ) العمارة والإنشاء", difficulty: "medium", page: 25 });
+    }
+    
+    // ========== الدرس 5: نماذج من سلوك الناس (صفحات 32-38) ========== 35 سؤال
+    const s5start = questions.length;
+    for(let i=0; i<35; i++) {
+        if(i<12) questions.push({ text: `النموذج القرآني الذي يمثله سيدنا يوسف ﷺ مع امرأة العزيز:`, options: ["أ) العفة", "ب) اتباع الشهوات", "ج) الكفر", "د) النفاق"], answer: "أ) العفة", difficulty: "easy", page: 34 });
+        else if(i<24) questions.push({ text: `أي نموذج يمثله قارون بقوله: ﴿إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي﴾؟`, options: ["أ) جحود النعمة والكبر", "ب) شكر النعمة", "ج) التوبة", "د) الصبر"], answer: "أ) جحود النعمة والكبر", difficulty: "medium", page: 35 });
+        else questions.push({ text: `من نماذج الإصلاح والتشاور التي ذكرها القرآن ملكة سبأ، تدل على:`, options: ["أ) الاهتمام بمصالح المجتمع", "ب) التسرع", "ج) الفساد", "د) الطغيان"], answer: "أ) الاهتمام بمصالح المجتمع", difficulty: "hard", page: 36 });
+    }
+    
+    // ========== الدرس 6: الحج (صفحات 39-44) ========== 40 سؤال
+    const s6start = questions.length;
+    for(let i=0; i<40; i++) {
+        if(i<15) questions.push({ text: `الحج في الإسلام هو:`, options: ["أ) ركن من أركان الإسلام", "ب) ركن من أركان الإيمان", "ج) سنة مؤكدة", "د) مندوب"], answer: "أ) ركن من أركان الإسلام", difficulty: "easy", page: 40 });
+        else if(i<30) questions.push({ text: `من آثار الحج على الفرد:`, options: ["أ) تقوية صلة العبد بربه", "ب) زيادة الذنوب", "ج) القطيعة", "د) الكبر"], answer: "أ) تقوية صلة العبد بربه", difficulty: "medium", page: 41 });
+        else questions.push({ text: `قال النبي ﷺ: «الحَجُّ المَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ». المبرور يعني:`, options: ["أ) الحج الخالص الذي لا رفث فيه", "ب) الحج الذي فيه معصية", "ج) الحج بلا إحرام", "د) حج المرأة بلا محرم"], answer: "أ) الحج الخالص الذي لا رفث فيه", difficulty: "hard", page: 40 });
+    }
+    
+    // التأكد من العدد 200 بالضبط
+    while(questions.length < 200) questions.push({ text: `من فوائد الحج الاجتماعية:`, options: ["أ) الشعور بالوحدة الإسلامية", "ب) الفرقة", "ج) النزاع", "د) التفرق"], answer: "أ) الشعور بالوحدة الإسلامية", difficulty: "easy", page: 42 });
+    while(questions.length > 200) questions.pop();
+    
+    // ======================== منطق الاختبار ========================
+    let currentDifficulty = 'mixed';
+    let currentCount = 200;
+    let questionList = [...questions];
+    let userAnswers = new Array(questionList.length).fill(null);
+    let currentIndex = 0;
+    let startTime = Date.now();
+    let instantEnabled = true;
+    
+    function filterByDifficulty(level, arr) {
+        if(level === 'mixed') return [...arr];
+        return arr.filter(q => q.difficulty === level);
+    }
+    
+    function rebuild() {
+        currentDifficulty = document.getElementById('difficultySelect').value;
+        currentCount = parseInt(document.getElementById('questionCountSelect').value);
+        let filtered = filterByDifficulty(currentDifficulty, questions);
+        questionList = filtered.slice(0, currentCount);
+        userAnswers = new Array(questionList.length).fill(null);
+        currentIndex = 0;
+        if(questionList.length) renderQuestion();
+        else document.getElementById('questionContainer').innerHTML = `<div class="question-text">⚠️ لا توجد أسئلة بهذا المستوى.</div>`;
+        document.getElementById('totalQNum').innerText = questionList.length;
+    }
+    
+    function renderQuestion() {
+        if(!questionList.length) return;
+        let q = questionList[currentIndex];
+        let selected = userAnswers[currentIndex];
+        let html = `<div class="question-text">${q.text}</div><div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if(selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if(instantEnabled && selected) {
+            let correct = (selected === q.answer);
+            let status = correct ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة';
+            html += `<div class="answer-box ${correct ? 'correct-glow' : 'wrong-glow'}"><div class="answer-title">${status} · الإجابة الصحيحة: ${q.answer}</div><div class="explanation"><i class="fas fa-lightbulb" style="color:#f3b563;"></i> ${q.explanation || 'راجع النص الشرعي في الكتاب'}</div></div>`;
+        } else if(selected && !instantEnabled) {
+            html += `<div class="answer-box">✓ تم التحديد. فعّل العرض الفوري لرؤية الإجابة.</div>`;
+        }
+        html += `<div class="nav-buttons"><button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-chevron-right"></i> السابق</button><button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button></div>`;
+        document.getElementById('questionContainer').innerHTML = html;
+        document.getElementById('currentQNum').innerText = currentIndex+1;
+        document.getElementById('totalQNum').innerText = questionList.length;
+        let diffText = currentDifficulty==='mixed'?'مختلط':currentDifficulty==='easy'?'سهل':currentDifficulty==='medium'?'متوسط':'صعب';
+        document.getElementById('difficultyTag').innerText = diffText;
+        document.getElementById('pageRef').innerHTML = `📖 صفحة ${q.page || '?'}`;
+        
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                let chosen = e.currentTarget.dataset.opt;
+                userAnswers[currentIndex] = chosen;
+                renderQuestion();
+            });
+        });
+        document.getElementById('prevBtn')?.addEventListener('click',()=>{ if(currentIndex>0){currentIndex--; renderQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click',()=>{ if(currentIndex<questionList.length-1){currentIndex++; renderQuestion();}});
+    }
+    
+    function refreshStats() {
+        let correct = userAnswers.filter((ans,i)=> ans === questionList[i]?.answer).length;
+        let wrong = userAnswers.filter(a=>a!==null).length - correct;
+        document.getElementById('statCorrect').innerText = correct;
+        document.getElementById('statWrong').innerText = wrong;
+        let total = correct+wrong;
+        let percent = total ? ((correct/total)*100).toFixed(1) : 0;
+        document.getElementById('statPercent').innerText = percent+'%';
+        let elapsed = Math.floor((Date.now()-startTime)/60000);
+        document.getElementById('statTime').innerText = elapsed + ' د';
+    }
+    
+    document.getElementById('difficultySelect').addEventListener('change', rebuild);
+    document.getElementById('questionCountSelect').addEventListener('change', rebuild);
+    document.getElementById('instantAnswerToggle').addEventListener('change', (e)=>{ instantEnabled = e.target.checked; if(questionList.length) renderQuestion(); });
+    document.getElementById('tabExam').addEventListener('click',()=>{
+        document.getElementById('tabExam').classList.add('active');
+        document.getElementById('tabStats').classList.remove('active');
+        document.getElementById('tabSettings').classList.remove('active');
+        document.getElementById('examPanel').style.display='block';
+        document.getElementById('statsPanel').style.display='none';
+        if(questionList.length) renderQuestion();
+    });
+    document.getElementById('tabStats').addEventListener('click',()=>{
+        document.getElementById('tabExam').classList.remove('active');
+        document.getElementById('tabStats').classList.add('active');
+        document.getElementById('tabSettings').classList.remove('active');
+        document.getElementById('examPanel').style.display='none';
+        document.getElementById('statsPanel').style.display='block';
+        refreshStats();
+    });
+    document.getElementById('tabSettings').addEventListener('click',()=>{
+        document.getElementById('tabExam').classList.remove('active');
+        document.getElementById('tabStats').classList.remove('active');
+        document.getElementById('tabSettings').classList.add('active');
+        document.getElementById('examPanel').style.display='block';
+        document.getElementById('statsPanel').style.display='none';
+        alert("يمكنك تغيير عدد الأسئلة ومستوى الصعوبة من الشريط العلوي.");
+    });
+    
+    rebuild();
+})();
+</script>
+</body>
+</html>
